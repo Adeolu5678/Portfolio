@@ -1,0 +1,244 @@
+:root {
+  --bg-hero: #999d9e;
+  --bg-light: #ffffff;
+  --bg-dark: #1c1d20;
+  --text-dark: #1c1d20;
+  --text-muted: #6e7175;
+  --text-light: #ffffff;
+  --accent: #455ce9;
+  --border-light: rgba(28, 29, 32, 0.14);
+  --border-dark: rgba(255, 255, 255, 0.16);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-light);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+/* Header */
+.ds-nav {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  padding: 28px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  color: var(--text-light);
+  mix-blend-mode: difference;
+}
+.ds-brand { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; }
+.ds-links { display: flex; gap: 32px; font-size: 15px; font-weight: 500; }
+.ds-links a { position: relative; }
+.ds-links a::after {
+  content: ""; position: absolute; left: 50%; bottom: -6px;
+  width: 5px; height: 5px; border-radius: 50%; background: currentColor;
+  transform: translateX(-50%) scale(0); transition: transform 0.25s ease;
+}
+.ds-links a:hover::after { transform: translateX(-50%) scale(1); }
+
+/* Hero */
+.ds-hero {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg-hero);
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding-bottom: 48px;
+}
+.ds-hero-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0.18;
+}
+.ds-hero-bg img {
+  width: 380px;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: grayscale(100%) contrast(115%);
+}
+.ds-hero-top {
+  position: relative;
+  z-index: 2;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 36px;
+}
+.ds-location-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-dark);
+  color: var(--text-light);
+  padding: 12px 20px 12px 24px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.ds-globe {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.ds-role {
+  text-align: right;
+  font-size: clamp(20px, 2.4vw, 30px);
+  font-weight: 400;
+  line-height: 1.25;
+}
+.ds-marquee-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ds-marquee {
+  display: inline-flex;
+  font-size: clamp(64px, 12vw, 175px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.ds-marquee span { padding-right: 48px; }
+
+/* About */
+.ds-about {
+  padding: 120px 8vw;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.ds-about-lead {
+  font-size: clamp(22px, 2.3vw, 32px);
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.ds-about-side p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+.ds-magnetic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: var(--bg-dark);
+  color: var(--text-light);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.3s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+.ds-magnetic-btn:hover { background: var(--accent); }
+
+/* Work List */
+.ds-work { padding: 40px 8vw 120px; }
+.ds-section-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+.ds-project-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 36px 20px;
+  border-top: 1px solid var(--border-light);
+  transition: opacity 0.25s ease, padding 0.25s ease;
+  cursor: pointer;
+}
+.ds-project-row:last-child { border-bottom: 1px solid var(--border-light); }
+.ds-project-row:hover { padding-left: 34px; padding-right: 34px; }
+.ds-project-row:hover .ds-proj-title { opacity: 0.55; }
+.ds-proj-title {
+  font-size: clamp(24px, 3.2vw, 46px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  transition: opacity 0.25s ease;
+}
+.ds-proj-meta { font-size: 14px; color: var(--text-muted); }
+.ds-proj-year { font-size: 14px; color: var(--text-muted); }
+
+/* Footer / Contact */
+.ds-footer {
+  background: var(--bg-dark);
+  color: var(--text-light);
+  padding: 110px 8vw 48px;
+}
+.ds-footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--border-dark);
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.ds-footer-title {
+  font-size: clamp(36px, 5.5vw, 76px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.ds-footer-pills {
+  display: flex;
+  gap: 16px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+.ds-pill {
+  padding: 16px 28px;
+  border-radius: 999px;
+  border: 1px solid var(--border-dark);
+  font-size: 14px;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.ds-pill:hover { background: var(--accent); border-color: var(--accent); }
+.ds-footer-bottom {
+  margin-top: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.ds-footer-socials { display: flex; gap: 20px; color: var(--text-light); }
+
+@media (max-width: 768px) {
+  .ds-nav { padding: 20px; }
+  .ds-links { gap: 18px; font-size: 13px; }
+  .ds-hero-top { padding: 0 20px; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .ds-role { text-align: left; }
+  .ds-about { grid-template-columns: 1fr; padding: 72px 20px; gap: 32px; }
+  .ds-work { padding: 20px 20px 80px; }
+  .ds-project-row { grid-template-columns: 1fr; gap: 6px; padding: 24px 8px; }
+  .ds-footer { padding: 72px 20px 36px; }
+}
