@@ -31,3 +31,37 @@ document.querySelectorAll(".ds-magnetic-btn").forEach((btn) => {
     btn.style.transform = "translate(0, 0)";
   });
 });
+
+// Floating Hamburger + Side Drawer
+const ham = document.getElementById('dsHamburger');
+const drawer = document.getElementById('dsDrawer');
+if (ham && drawer) {
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 180 || drawer.classList.contains('open')) ham.classList.add('visible');
+    else ham.classList.remove('visible');
+  }, { passive: true });
+  ham.addEventListener('click', () => {
+    const open = drawer.classList.toggle('open');
+    ham.classList.toggle('open', open);
+    ham.innerHTML = open ? '&times;' : '&#9776;';
+  });
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    drawer.classList.remove('open'); ham.classList.remove('open'); ham.innerHTML = '&#9776;';
+  }));
+}
+// Cursor-following hover preview on project rows
+const preview = document.getElementById('dsHoverPreview');
+const previewTitle = document.getElementById('dsPreviewTitle');
+if (preview && previewTitle) {
+  document.querySelectorAll('.ds-project-row').forEach(row => {
+    row.addEventListener('mouseenter', () => {
+      previewTitle.textContent = row.querySelector('.ds-proj-title')?.textContent || '';
+      preview.classList.add('active');
+    });
+    row.addEventListener('mouseleave', () => preview.classList.remove('active'));
+    row.addEventListener('mousemove', (e) => {
+      preview.style.left = e.clientX + 'px';
+      preview.style.top = e.clientY + 'px';
+    });
+  });
+}
