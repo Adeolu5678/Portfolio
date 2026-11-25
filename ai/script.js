@@ -74,14 +74,13 @@ if (preview && previewTitle) {
   document.querySelectorAll('.ds-links a, .ds-drawer-nav a').forEach(link => {
     link.addEventListener('click', (e) => {
       const href = link.getAttribute('href');
-      if (!href || !href.startsWith('#')) return;
+      if (!href || href.startsWith("http") || href.startsWith("mailto:")) return;
       e.preventDefault();
       curtainText.innerHTML = '&bull; ' + link.textContent.trim();
       curtain.classList.remove('exit');
       curtain.classList.add('active');
       setTimeout(() => {
-        const target = href === '#' ? document.body : document.querySelector(href);
-        if (target) target.scrollIntoView({ behavior: 'instant' });
+        window.location.href = href;
         curtain.classList.remove('active');
         curtain.classList.add('exit');
         setTimeout(() => curtain.classList.remove('exit'), 550);
@@ -89,3 +88,23 @@ if (preview && previewTitle) {
     });
   });
 })();
+
+// Reverse marquee direction on scroll
+let lastScrollY = window.scrollY;
+window.addEventListener('scroll', () => {
+  if (!window.gsap || !marquee) return;
+  const dir = window.scrollY >= lastScrollY ? 1 : -1;
+  gsap.getTweensOf(marquee).forEach(t => gsap.to(t, { timeScale: dir, duration: 0.3 }));
+  lastScrollY = window.scrollY;
+}, { passive: true });
+// Work page filter pills
+document.querySelectorAll('.ds-filter-pills [data-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.ds-filter-pills [data-filter]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.ds-project-row').forEach(r => {
+      r.style.display = (f === 'all' || r.dataset.cat === f) ? 'grid' : 'none';
+    });
+  });
+});
