@@ -108,3 +108,34 @@ document.querySelectorAll('.ds-filter-pills [data-filter]').forEach(btn => {
     });
   });
 });
+
+// Inner span magnetic pull + dynamic curved footer flatten on scroll
+document.querySelectorAll('.ds-magnetic-btn, .ds-pill').forEach((btn) => {
+  const span = btn.querySelector('span');
+  btn.addEventListener('mousemove', (e) => {
+    const r = btn.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width / 2) * 0.28;
+    const y = (e.clientY - r.top - r.height / 2) * 0.28;
+    if (window.gsap) {
+      gsap.to(btn, { x, y, duration: 0.35, ease: 'power3.out' });
+      if (span) gsap.to(span, { x: x * 0.5, y: y * 0.5, duration: 0.35, ease: 'power3.out' });
+    }
+  });
+  btn.addEventListener('mouseleave', () => {
+    if (window.gsap) {
+      gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+      if (span) gsap.to(span, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+    }
+  });
+});
+
+const workWrap = document.querySelector('.ds-work-wrap');
+if (workWrap) {
+  window.addEventListener('scroll', () => {
+    const rect = workWrap.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.bottom) / 300));
+    const curve = Math.round(64 * (1 - progress));
+    workWrap.style.borderBottomLeftRadius = '50% ' + curve + 'px';
+    workWrap.style.borderBottomRightRadius = '50% ' + curve + 'px';
+  }, { passive: true });
+}
