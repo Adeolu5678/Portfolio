@@ -65,3 +65,27 @@ if (preview && previewTitle) {
     });
   });
 }
+
+// Page transition curtain on nav/drawer anchor clicks
+(function () {
+  const curtain = document.getElementById('dsCurtain');
+  const curtainText = document.getElementById('dsCurtainText');
+  if (!curtain || !curtainText) return;
+  document.querySelectorAll('.ds-links a, .ds-drawer-nav a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      e.preventDefault();
+      curtainText.innerHTML = '&bull; ' + link.textContent.trim();
+      curtain.classList.remove('exit');
+      curtain.classList.add('active');
+      setTimeout(() => {
+        const target = href === '#' ? document.body : document.querySelector(href);
+        if (target) target.scrollIntoView({ behavior: 'instant' });
+        curtain.classList.remove('active');
+        curtain.classList.add('exit');
+        setTimeout(() => curtain.classList.remove('exit'), 550);
+      }, 450);
+    });
+  });
+})();
