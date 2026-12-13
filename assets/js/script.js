@@ -388,8 +388,8 @@ function downloadResume() {
             <p>Engineered the Prometheus TSDB Streaming Subquery Engine (EngineOpts.EnableStreamingSubquery, 5 production Go files, 1,566 substantive LOC) with a deterministic Go test oracle (36 suites / 154 subtest cases, -race, --network none JUnit harness). Audited blind agent rollouts (132 turns, 204 tool calls), built an automated 7-phase static/dynamic review & zero-LLM patch replay CLI (31 unit tests), and authored multi-repo Go/TypeScript benchmarks (tidwall/gjson, mvdan/sh, markdown-it).</p>
           </div>
           <div class="timeline-item">
-            <h4>VozParking, Tech Lead & Lead Engineer</h4>
-            <span>Jan 2026, Present</span>
+            <h4>VozParking, Founding Technical Lead</h4>
+            <span>May 2026 - July 2026</span>
             <p>Architected a voice-first Dutch parking companion on Expo (TypeScript strict), Supabase Postgres/RLS, and Supabase Edge Functions (Deno) after migrating off legacy Firebase compute. Engineered Gemini Live (VozAudioDuplex) bidirectional audio streaming inside a 4,250 ms search budget, BackendCache + single-flight deduplication, and expo-secure-store + AsyncStorage.</p>
           </div>
           <div class="timeline-item">
